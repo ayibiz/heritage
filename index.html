@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Heritage Thrift</title>
-<meta name="description" content="Heritage is a Ghanaian thrift brand: pre-loved tops, button-ups, town boy fits and customs made your way. Coming soon.">
+<meta name="description" content="Heritage is a Ghanaian thrift brand: pre-loved tops, button-ups, town boy fits and customs made your way. Swag coming soon.">
 <meta property="og:title" content="Heritage Thrift">
-<meta property="og:description" content="Pre-loved tops, button-ups, town boy fits and customs. Keeping the culture alive. Coming soon.">
+<meta property="og:description" content="Pre-loved tops, button-ups, town boy fits and customs. Keeping the culture alive. Swag coming soon.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,7 +170,8 @@ h1 { display: flex; flex-wrap: wrap; gap: clamp(4px, 1vw, 8px); margin: 0; line-
 }
 .tag::before { content: ""; position: absolute; top: 14px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--bg); border: 4px solid var(--ink); }
 .tag .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
-.tag .big { font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -.04em; margin: 8px 0; color: var(--red); }
+.tag .big small { display: block; font-size: .46em; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.tag .big { font-weight: 800; font-size: 3.2rem; line-height: .95; letter-spacing: -.04em; margin: 8px 0; color: var(--red); }
 .tag .price { font-family: var(--mono); font-weight: 700; font-size: .95rem; border-top: 3px dashed var(--ink); padding-top: 12px; margin-top: 10px; }
 .count { margin-top: 22px; text-align: center; }
 .count .cl { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
@@ -376,7 +377,7 @@ footer { padding-block: 72px 40px; }
       <a href="#contact">Contact</a>
     </nav>
     <div class="barr">
-      <span class="pill"><span class="dot"></span>Coming soon</span>
+      <span class="pill"><span class="dot"></span>Swag coming soon</span>
       <a class="apply" id="applybtn" href="#maker">Apply for tag</a>
     </div>
   </div>
@@ -399,7 +400,7 @@ footer { padding-block: 72px 40px; }
           <div class="string"></div>
           <div class="tag">
             <div class="k">Heritage &middot; Drop 001</div>
-            <div class="big">Coming<br>Soon</div>
+            <div class="big">Swag<small>Coming Soon</small></div>
             <div class="price">PRICE: WORTH THE WAIT</div>
           </div>
         </button>
@@ -556,10 +557,10 @@ footer { padding-block: 72px 40px; }
 
 <footer class="wrap">
   <div class="foot">
-    <p class="big">Worn before.<br><em>Loved again.</em></p>
+    <p class="big">Rooted in culture.<br><em>Styled for today.</em></p>
     <small>Instagram: <a href="https://instagram.com/qwakujx" target="_blank" rel="noopener">@qwakujx</a></small>
     <small><a href="#privacy" style="color:inherit">Privacy policy</a> &middot; <a href="#top" style="color:inherit">Back to top &uarr;</a></small>
-    <small>&copy; Heritage Thrift. The first drop is coming soon.</small>
+    <small>&copy; Heritage Thrift. Swag coming soon.</small>
   </div>
 </footer>
 
@@ -636,7 +637,7 @@ footer { padding-block: 72px 40px; }
   var root = document.documentElement;
 
   // ticker
-  var words = ['Coming soon', 'Customs', 'Pre-loved', 'One of one', 'Heritage', 'Drop 001'];
+  var words = ['Swag coming soon', 'Customs', 'Pre-loved', 'One of one', 'Heritage', 'Drop 001'];
   var html = '';
   for (var r = 0; r < 2; r++) for (var i = 0; i < words.length; i++) html += '<span>' + words[i] + ' &#10038;</span>';
   document.getElementById('track').innerHTML = html;
