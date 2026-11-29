@@ -147,9 +147,11 @@ h1 { display: flex; flex-wrap: wrap; gap: clamp(4px, 1vw, 8px); margin: 0; line-
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
 .btn.wa { background: #006B3F; color: #FFF8E7; border-color: #101010; box-shadow: 4px 4px 0 #101010; display: inline-block; text-align: center; }
 .btn.wa:hover { box-shadow: 7px 7px 0 #101010; }
-.wafab, .igfab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 62px; height: 62px; border-radius: 50%; background: #25D366; border: 4px solid #101010; box-shadow: 4px 4px 0 #101010; display: grid; place-items: center; z-index: 20; transition: transform .15s, box-shadow .15s; }
-.wafab:hover, .igfab:hover { transform: translate(-2px, -2px) scale(1.05); box-shadow: 6px 6px 0 #101010; }
+.wafab, .igfab, .phfab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 62px; height: 62px; border-radius: 50%; background: #25D366; border: 4px solid #101010; box-shadow: 4px 4px 0 #101010; display: grid; place-items: center; z-index: 20; transition: transform .15s, box-shadow .15s; }
+.wafab:hover, .igfab:hover, .phfab:hover { transform: translate(-2px, -2px) scale(1.05); box-shadow: 6px 6px 0 #101010; }
 .igfab { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); background: #CE1126; }
+.phfab { bottom: calc(164px + env(safe-area-inset-bottom, 0px)); background: #101010; border-color: #101010; }
+.phfab svg { width: 30px; height: 30px; fill: none; stroke: #FCD116; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .wafab svg, .igfab svg { width: 32px; height: 32px; fill: #fff; }
 .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .btn.ghost { background: transparent; color: var(--fg); border-color: var(--fg); box-shadow: 4px 4px 0 var(--fg); }
@@ -264,6 +266,19 @@ button.item:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(
 .sumrow b { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .chk { grid-template-columns: minmax(0, 1fr); } .panel .two { grid-template-columns: minmax(0, 1fr); } }
 
+/* sold out, search, reviews, symbol */
+.art.sold { filter: saturate(.35); }
+.stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); border: 5px solid #CE1126; color: #CE1126; background: rgba(255, 248, 231, .92); font-family: var(--mono); font-weight: 700; font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+.sheet .stamp { font-size: 1.6rem; }
+.sres { display: grid; gap: 10px; max-height: 50vh; overflow: auto; }
+.sitem { display: grid; gap: 2px; text-align: left; background: #fff; color: #101010; border: 3px solid #101010; border-radius: 14px; padding: 10px 14px; font: inherit; cursor: pointer; text-decoration: none; width: 100%; }
+.sitem b { font-weight: 800; }
+.revgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.rev { background: var(--paper); color: #101010; border: 4px solid #101010; border-radius: 18px; box-shadow: 5px 5px 0 #101010; padding: 18px; display: grid; gap: 8px; }
+.rev .st { color: #CE1126; letter-spacing: .1em; }
+.rev p { margin: 0; }
+.rev b { font-family: var(--mono); font-size: .85rem; }
+
 /* sections */
 section.block { padding-block: 72px 24px; }
 h2 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.6rem); line-height: .95; letter-spacing: -.035em; margin: 0 0 10px; text-wrap: balance; }
@@ -356,6 +371,7 @@ footer { padding-block: 72px 40px; }
       <a href="#top">Home</a>
       <a href="#about">About</a>
       <a href="#rack">Racks</a>
+      <a href="#search">Search</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -369,7 +385,7 @@ footer { padding-block: 72px 40px; }
 <main id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Thrift &middot; Pre-loved &middot; Customs</p>
+      <p class="eyebrow">Pre-loved &middot; Customs</p>
       <h1 aria-label="Heritage"><span class="L L1" aria-hidden="true">H</span><span class="L L2" aria-hidden="true">E</span><span class="L L3" aria-hidden="true">R</span><span class="L L4" aria-hidden="true">I</span><span class="L L5" aria-hidden="true">T</span><span class="L L6" aria-hidden="true">A</span><span class="L L7" aria-hidden="true">G</span><span class="L L8" aria-hidden="true">E</span></h1>
       <p class="lede">Pre-loved pieces with a past, plus customs made your way. The first drop is on its way.</p>
       <div class="btns">
@@ -474,6 +490,12 @@ footer { padding-block: 72px 40px; }
     </div>
   </section>
 
+  <section class="block wrap" id="reviews" hidden>
+    <h2>What people say.</h2>
+    <div class="revgrid" id="revgrid"></div>
+    <p style="margin-top:24px"><a class="btn wa" href="https://wa.me/233551853844?text=Hi%20Heritage%21%20I%20would%20like%20to%20leave%20a%20review." target="_blank" rel="noopener">Leave a review on WhatsApp</a></p>
+  </section>
+
   <section class="block wrap" id="faq">
     <h2>Questions.</h2>
     <p class="sub">Quick answers before the first drop.</p>
@@ -485,7 +507,7 @@ footer { padding-block: 72px 40px; }
     <p class="sub">Questions, ideas for a custom piece, or just want to say hi? Reach us here.</p>
     <div class="icons">
       <a class="ico ph" href="tel:+233500307846" aria-label="Call Heritage on 050 030 7846"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-      <a class="ico wa2" href="https://wa.me/233500307846?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="WhatsApp Heritage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="ico wa2" href="https://wa.me/233551853844?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="WhatsApp Heritage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
       <a class="ico ig2" href="https://instagram.com/qwakujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
     </div>
   </section>
@@ -519,13 +541,18 @@ footer { padding-block: 72px 40px; }
       <p><b>Why.</b> To give you your tag, send Heritage updates, and confirm and deliver your order.</p>
       <p><b>Who sees it.</b> Your details are kept for Heritage and are only visible to the owner of Heritage. We do not sell your details.</p>
       <p><b>Your cart.</b> Your cart is saved only on your own device.</p>
-      <p><b>Removing your details.</b> Message us on WhatsApp on 050 030 7846 and we will remove them.</p>
+      <p><b>Removing your details.</b> Message us on WhatsApp on 055 185 3844 and we will remove them.</p>
     </details>
   </section>
 </main>
 
 <section class="block wrap" id="catalog" hidden></section>
 <section class="block wrap" id="checkoutpage" hidden></section>
+<section class="block wrap" id="notfound" hidden>
+  <h2>Page not found.</h2>
+  <p class="sub">That page does not exist, or it has moved. Head back to the racks.</p>
+  <a class="btn" href="#top">Back to home</a>
+</section>
 
 <footer class="wrap">
   <div class="foot">
@@ -538,6 +565,17 @@ footer { padding-block: 72px 40px; }
 
 <a class="igfab" href="https://instagram.com/qwakujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram, qwakujx"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
 
+<a class="phfab" href="tel:+233500307846" aria-label="Call Heritage on 050 030 7846"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+
+<div class="overlay" id="searchov" hidden>
+  <div class="faqsheet" role="dialog" aria-modal="true" aria-label="Search">
+    <button class="x" id="searchclose" type="button" aria-label="Close search">&times;</button>
+    <h2 style="font-size:2rem;margin:0;padding-right:44px">Search.</h2>
+    <input id="searchinput" type="text" maxlength="40" placeholder="Try tee, button-up or customs" autocomplete="off">
+    <div id="searchres" class="sres"></div>
+  </div>
+</div>
+
 <div class="overlay" id="faqov" hidden>
   <div class="faqsheet" role="dialog" aria-modal="true" aria-labelledby="faqtitle">
     <button class="x" id="faqclose" type="button" aria-label="Close questions">&times;</button>
@@ -548,7 +586,7 @@ footer { padding-block: 72px 40px; }
       <details><summary>Are the pieces new?</summary><p>No. Every thrift piece is pre-loved and one of one, so once it is sold it is gone.</p></details>
       <details><summary>How do I order?</summary><p>Add pieces to your cart and go to checkout with your delivery details. We will contact you to confirm your order and delivery. You can also order on WhatsApp.</p></details>
       <details><summary>Do you make custom designs?</summary><p>Yes. Any design you want will be done for you. Message us on WhatsApp with your idea.</p></details>
-      <details><summary>How do I reach you?</summary><p>Call or WhatsApp on 050 030 7846, or Instagram at @qwakujx.</p></details>
+      <details><summary>How do I reach you?</summary><p>Call 050 030 7846, WhatsApp 055 185 3844, or Instagram at @qwakujx.</p></details>
     </div>
   </div>
 </div>
@@ -591,14 +629,14 @@ footer { padding-block: 72px 40px; }
   </aside>
 </div>
 
-<a class="wafab" href="https://wa.me/233500307846?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="Chat with Heritage on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wafab" href="https://wa.me/233551853844?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="Chat with Heritage on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
 (function () {
   var root = document.documentElement;
 
   // ticker
-  var words = ['Coming soon', 'Customs', 'Thrift', 'Pre-loved', 'One of one', 'Heritage', 'Drop 001'];
+  var words = ['Coming soon', 'Customs', 'Pre-loved', 'One of one', 'Heritage', 'Drop 001'];
   var html = '';
   for (var r = 0; r < 2; r++) for (var i = 0; i < words.length; i++) html += '<span>' + words[i] + ' &#10038;</span>';
   document.getElementById('track').innerHTML = html;
@@ -669,6 +707,64 @@ footer { padding-block: 72px 40px; }
     openFaq(this);
   });
 
+  // search
+  var searchOv = document.getElementById('searchov');
+  var searchInput = document.getElementById('searchinput');
+  var searchRes = document.getElementById('searchres');
+  function runSearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    searchRes.textContent = '';
+    if (!q) { searchRes.appendChild(mk('p', 'fine', 'Type to search the racks and pieces.')); return; }
+    var found = 0;
+    Object.keys(RACKS).forEach(function (k) {
+      var r = RACKS[k];
+      if ((r.title + ' ' + r.desc).toLowerCase().indexOf(q) > -1) {
+        var a = mk('a', 'sitem'); a.href = '#' + k;
+        a.appendChild(mk('b', null, 'Rack ' + r.n + ': ' + r.title));
+        a.appendChild(mk('span', 'fine', 'Open the rack'));
+        a.addEventListener('click', function () { searchOv.hidden = true; });
+        searchRes.appendChild(a); found++;
+      }
+    });
+    Object.keys(PRODUCTS).forEach(function (id) {
+      var p = PRODUCTS[id], r = RACKS[p.rack];
+      if (found < 14 && (p.name + ' ' + r.title).toLowerCase().indexOf(q) > -1) {
+        var b = mk('button', 'sitem'); b.type = 'button';
+        b.appendChild(mk('b', null, p.name));
+        b.appendChild(mk('span', 'fine', r.title + (p.stock < 1 && !p.custom ? ' \u00B7 Sold out' : '')));
+        b.addEventListener('click', function () { searchOv.hidden = true; openItem(p, b); });
+        searchRes.appendChild(b); found++;
+      }
+    });
+    if (!found) searchRes.appendChild(mk('p', 'fine', 'Nothing found. Try "tee" or "customs".'));
+  }
+  function openSearch(trigger) { searchInput.value = ''; runSearch(); openOverlay(searchOv, searchInput, trigger); }
+  searchInput.addEventListener('input', runSearch);
+  document.getElementById('searchclose').addEventListener('click', function () { closeOverlay(searchOv); });
+  searchOv.addEventListener('click', function (e) { if (e.target === searchOv) closeOverlay(searchOv); });
+  navEl.querySelector('a[href="#search"]').addEventListener('click', function (e) {
+    e.preventDefault();
+    navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    openSearch(this);
+  });
+
+  // reviews: add real ones here, for example { name: 'Ama', text: 'Love my tee.', stars: 5 }
+  var REVIEWS = [];
+  (function () {
+    var sec = document.getElementById('reviews');
+    if (!REVIEWS.length) return;
+    var grid = document.getElementById('revgrid');
+    REVIEWS.forEach(function (r) {
+      var c = mk('div', 'rev');
+      var n = Math.max(0, Math.min(5, Math.round(Number(r.stars) || 0)));
+      c.appendChild(mk('div', 'st', '\u2605'.repeat(n)));
+      c.appendChild(mk('p', null, String(r.text || '')));
+      c.appendChild(mk('b', null, String(r.name || '')));
+      grid.appendChild(c);
+    });
+    sec.hidden = false;
+  })();
+
   // palette
   var swatches = document.querySelectorAll('.sw');
   for (var s = 0; s < swatches.length; s++) {
@@ -690,7 +786,8 @@ footer { padding-block: 72px 40px; }
   };
   var homeEl = document.getElementById('top');
   var catEl = document.getElementById('catalog');
-  var WA = 'https://wa.me/233500307846?text=';
+  var nfEl = document.getElementById('notfound');
+  var WA = 'https://wa.me/233551853844?text=';
   var CUR = 'GH₵ ';
   var BASE = { 'vintage-tees': 80, 'button-ups': 120, 'town-boy': 100, 'customs': 0 };
   var KINDS = { 'vintage-tees': 'Vintage Tee', 'button-ups': 'Button-Up', 'town-boy': 'Town Boy Top', 'customs': 'Custom Design' };
@@ -699,7 +796,7 @@ footer { padding-block: 72px 40px; }
     ORDER[key] = [];
     for (var i = 1; i <= 6; i++) {
       var id = key + '-' + i;
-      PRODUCTS[id] = { id: id, rack: key, name: KINDS[key] + ' ' + ('0' + i).slice(-2), price: BASE[key], stock: 1 + (i % 3), custom: key === 'customs' };
+      PRODUCTS[id] = { id: id, rack: key, name: KINDS[key] + ' ' + ('0' + i).slice(-2), price: BASE[key], stock: (i === 6 && key !== 'customs') ? 0 : 1 + (i % 3), custom: key === 'customs' };
       ORDER[key].push(id);
     }
   });
@@ -712,7 +809,7 @@ footer { padding-block: 72px 40px; }
     var raw = JSON.parse(localStorage.getItem('heritageCart') || '[]');
     if (Array.isArray(raw)) {
       raw.forEach(function (c) {
-        if (c && PRODUCTS[c.id] && c.qty > 0) cart.push({ id: c.id, qty: Math.min(PRODUCTS[c.id].stock, Math.floor(c.qty)) });
+        if (c && PRODUCTS[c.id] && PRODUCTS[c.id].stock > 0 && c.qty > 0) cart.push({ id: c.id, qty: Math.min(PRODUCTS[c.id].stock, Math.floor(c.qty)) });
       });
     }
   } catch (e) { cart = []; }
@@ -748,6 +845,7 @@ footer { padding-block: 72px 40px; }
     d.appendChild(mk('div', 'glyph', r.glyph));
     d.appendChild(mk('span', 'chip', 'Sample'));
     d.appendChild(mk('span', 'soon', 'Photo coming soon'));
+    if (p.stock < 1 && !p.custom) { d.classList.add('sold'); d.appendChild(mk('span', 'stamp', 'Sold out')); }
     return d;
   }
 
@@ -773,16 +871,16 @@ footer { padding-block: 72px 40px; }
     document.getElementById('mtitle').textContent = p.name;
     document.getElementById('mdesc').textContent = p.custom ? 'An example of a custom design. Tell us your idea and we will make it for you.' : r.desc + ' One of one, pre-loved.';
     document.getElementById('mprice').hidden = true;
-    document.getElementById('mstock').textContent = p.custom ? '' : 'Available: ' + p.stock;
-    document.getElementById('mqtyrow').hidden = p.custom;
-    maddEl.hidden = p.custom;
+    document.getElementById('mstock').textContent = p.custom ? '' : (p.stock < 1 ? 'Sold out. This piece has found its owner.' : 'Available: ' + p.stock);
+    document.getElementById('mqtyrow').hidden = p.custom || p.stock < 1;
+    maddEl.hidden = p.custom || p.stock < 1;
     var wa = document.getElementById('mwa');
     wa.hidden = !p.custom;
     wa.href = WA + encodeURIComponent('Hi Heritage! I would like a custom design like ' + p.name + '.');
     document.getElementById('mview').hidden = true;
     mmsgEl.textContent = '';
     mmsgEl.className = 'msg';
-    if (!p.custom) syncQty();
+    if (!p.custom && p.stock > 0) syncQty();
     openOverlay(modal, document.getElementById('mclose'), trigger);
   }
   document.getElementById('mminus').addEventListener('click', function () {
@@ -1009,7 +1107,7 @@ footer { padding-block: 72px 40px; }
     if (e.key !== 'Escape') return;
     if (!modal.hidden) closeOverlay(modal);
     else if (!cartOv.hidden) closeOverlay(cartOv);
-    else { var fo = document.getElementById('faqov'); if (fo && !fo.hidden) closeOverlay(fo); }
+    else { ['faqov', 'searchov'].forEach(function (id) { var fo = document.getElementById(id); if (fo && !fo.hidden) closeOverlay(fo); }); }
   });
 
   // catalogue page
@@ -1049,7 +1147,7 @@ footer { padding-block: 72px 40px; }
       b.appendChild(art(p));
       var meta = mk('div', 'meta');
       meta.appendChild(mk('b', null, p.name));
-      meta.appendChild(mk('span', null, p.custom ? 'Custom made' : 'One of one'));
+      meta.appendChild(mk('span', null, p.custom ? 'Custom made' : (p.stock < 1 ? 'Sold out' : 'One of one')));
       b.appendChild(meta);
       b.addEventListener('click', function () { openItem(p, b); });
       grid.appendChild(b);
@@ -1064,6 +1162,13 @@ footer { padding-block: 72px 40px; }
   function route() {
     modal.hidden = true; cartOv.hidden = true;
     var h = (location.hash || '').slice(1);
+    nfEl.hidden = true;
+    var known = !h || h === 'checkout' || !!RACKS[h] || /^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/.test(h) || (function () { var el = document.getElementById(h); return !!el && (el === homeEl || homeEl.contains(el)); })();
+    if (!known) {
+      homeEl.hidden = true; catEl.hidden = true; chkEl.hidden = true; nfEl.hidden = false;
+      window.scrollTo(0, 0);
+      return;
+    }
     if (h === 'privacy') { var pd = document.getElementById('privacy'); if (pd) { pd.open = true; setTimeout(function () { pd.scrollIntoView(); }, 0); } }
     if (h === 'checkout') {
       renderCheckout();
