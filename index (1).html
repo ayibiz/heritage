@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heritage Thrift</title>
+<meta name="description" content="Heritage is a Ghanaian thrift brand: pre-loved tops, button-ups, town boy fits and customs made your way. Coming soon.">
+<meta property="og:title" content="Heritage Thrift">
+<meta property="og:description" content="Pre-loved tops, button-ups, town boy fits and customs. Keeping the culture alive. Coming soon.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: Ghana-coloured thrift page. Header, a wild generative art band (remixable), swinging tag hero, ticker, four flip racks (tops + customs), a lifetime tag sign-up, and an owner-only sign-up list. Single bright look by choice, so colours are set explicitly. */
+:root {
+  --bg: #FCD116;
+  --fg: #101010;
+  --ink: #101010;
+  --accent: #CE1126;
+  --red: #CE1126;
+  --green: #006B3F;
+  --gold: #FCD116;
+  --paper: #FFF8E7;
+  --display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background .4s ease;
+}
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+/* background phrase */
+.bgtext { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: center; transform: rotate(-10deg) scale(1.35); opacity: .09; color: var(--fg); }
+.bgtext span { display: block; font-weight: 800; font-size: clamp(3rem, 11vw, 8rem); line-height: 1.02; letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; animation: drift 50s linear infinite alternate; }
+.bgtext span:nth-child(even) { animation-direction: alternate-reverse; margin-left: -18%; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-14%); } }
+header.bar, main, #catalog, #checkoutpage, footer { position: relative; z-index: 1; }
+
+/* top bar */
+.bar { padding-block: 18px; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; text-decoration: none; }
+.pill {
+  font-family: var(--mono); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+  background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.nav a { text-decoration: none; font-weight: 800; font-size: .95rem; padding: 6px 12px; border-radius: 999px; }
+.nav a:hover { background: var(--fg); color: var(--bg); }
+.menubtn { display: none; font: inherit; font-weight: 800; font-size: .95rem; background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 999px; padding: 7px 16px; box-shadow: 3px 3px 0 #101010; cursor: pointer; }
+@media (max-width: 860px) {
+  .menubtn { display: inline-block; }
+  .nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 6px; padding-top: 6px; }
+  .nav.open { display: flex; }
+  .nav a { background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 14px; padding: 10px 14px; }
+  .nav a:hover { background: #101010; color: #FCD116; }
+}
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-top: 28px; }
+.pillars div { background: var(--paper); color: #101010; border: 4px solid #101010; border-radius: 18px; box-shadow: 5px 5px 0 #101010; padding: 18px; }
+.pillars b { display: block; font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: 4px; }
+.pillars p { margin: 0; }
+.faq { display: grid; gap: 14px; max-width: 760px; }
+.faq details, details.policy { background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 14px; box-shadow: 4px 4px 0 #101010; padding: 14px 18px; }
+.faq summary, details.policy summary { font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.faq p, details.policy p { margin: 10px 0 0; }
+.contactgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .contactgrid { grid-template-columns: minmax(0, 1fr); } }
+.barr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.apply { font-weight: 800; font-size: .95rem; text-decoration: none; background: var(--accent); color: #FFF8E7; border: 3px solid #101010; border-radius: 999px; padding: 7px 16px; box-shadow: 3px 3px 0 #101010; transition: transform .15s, box-shadow .15s; }
+.apply:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #101010; }
+.apply:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #101010; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* hero */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-block: 40px 56px; }
+.eyebrow { font-family: var(--mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 10px; }
+h1 { display: flex; flex-wrap: wrap; gap: clamp(4px, 1vw, 8px); margin: 0; line-height: 1; }
+.L {
+  --s: clamp(2.2rem, 10.2vw, 4.4rem);
+  display: grid; place-items: center; width: var(--s); height: calc(var(--s) * 1.18);
+  font-weight: 800; font-size: calc(var(--s) * .78); letter-spacing: -.04em; line-height: 1;
+  border: 4px solid #101010; border-radius: 14px; box-shadow: 5px 5px 0 #101010;
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+  cursor: default; user-select: none;
+}
+.L:hover { transform: rotate(0deg) translateY(-10px) scale(1.06); }
+.L1 { background: #CE1126; color: #FFF8E7; --r: -4deg; --y: 4px; }
+.L2 { background: #FCD116; color: #101010; --r: 3deg; --y: -4px; }
+.L3 { background: #006B3F; color: #FFF8E7; --r: -2deg; --y: 6px; }
+.L4 { background: #101010; color: #FCD116; --r: 5deg; --y: -2px; }
+.L5 { background: #FFF8E7; color: #CE1126; --r: -5deg; --y: 2px; }
+.L6 { background: #FCD116; color: #006B3F; --r: 2deg; --y: -6px; }
+.L7 { background: #CE1126; color: #FCD116; --r: -3deg; --y: 4px; }
+.L8 { background: #006B3F; color: #FFF8E7; --r: 4deg; --y: -3px; }
+@keyframes drop { from { transform: translateY(-160px) rotate(-45deg) scale(.5); opacity: 0; } 55% { opacity: 1; } }
+@keyframes rise { from { transform: translateY(20px); opacity: 0; } }
+.L { animation: drop .95s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.L1 { animation-delay: .05s; } .L2 { animation-delay: .15s; } .L3 { animation-delay: .25s; } .L4 { animation-delay: .35s; }
+.L5 { animation-delay: .45s; } .L6 { animation-delay: .55s; } .L7 { animation-delay: .65s; } .L8 { animation-delay: .75s; }
+.eyebrow { animation: rise .7s ease-out .1s backwards; }
+.lede { animation: rise .7s ease-out 1.1s backwards; }
+.btns { animation: rise .7s ease-out 1.3s backwards; }
+.tag-stage { animation: rise .8s ease-out .9s backwards; }
+.lede { font-size: 1.25rem; max-width: 34ch; margin: 22px 0 26px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font: inherit; font-weight: 800; cursor: pointer; text-decoration: none;
+  background: var(--ink); color: var(--paper); border: 3px solid var(--ink);
+  padding: 12px 22px; border-radius: 999px; transition: transform .15s, box-shadow .15s;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--accent); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+.btn.wa { background: #006B3F; color: #FFF8E7; border-color: #101010; box-shadow: 4px 4px 0 #101010; display: inline-block; text-align: center; }
+.btn.wa:hover { box-shadow: 7px 7px 0 #101010; }
+.wafab, .igfab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 62px; height: 62px; border-radius: 50%; background: #25D366; border: 4px solid #101010; box-shadow: 4px 4px 0 #101010; display: grid; place-items: center; z-index: 20; transition: transform .15s, box-shadow .15s; }
+.wafab:hover, .igfab:hover { transform: translate(-2px, -2px) scale(1.05); box-shadow: 6px 6px 0 #101010; }
+.igfab { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); background: #CE1126; }
+.wafab svg, .igfab svg { width: 32px; height: 32px; fill: #fff; }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--fg); box-shadow: 4px 4px 0 var(--fg); }
+.btn.ghost:hover { box-shadow: 7px 7px 0 var(--fg); }
+
+/* swinging tag */
+.tag-stage { display: grid; place-items: start center; min-height: 360px; }
+.swing { transform-origin: 50% 0; animation: swing 4s ease-in-out infinite; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.swing.kick { animation: kick 1.4s ease-out; }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes kick { 0% { transform: rotate(26deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(13deg); } 75% { transform: rotate(-7deg); } 100% { transform: rotate(0); } }
+.string { width: 3px; height: 70px; background: var(--ink); margin: 0 auto; }
+.tag {
+  position: relative; width: 230px; background: var(--paper); color: #101010; border: 4px solid var(--ink); border-radius: 18px;
+  padding: 44px 20px 24px; text-align: center; box-shadow: 8px 8px 0 var(--ink);
+}
+.tag::before { content: ""; position: absolute; top: 14px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--bg); border: 4px solid var(--ink); }
+.tag .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.tag .big { font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -.04em; margin: 8px 0; color: var(--red); }
+.tag .price { font-family: var(--mono); font-weight: 700; font-size: .95rem; border-top: 3px dashed var(--ink); padding-top: 12px; margin-top: 10px; }
+.count { margin-top: 22px; text-align: center; }
+.count .cl { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
+.cells { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.cells div { background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 12px; box-shadow: 3px 3px 0 #101010; padding: 8px 6px; min-width: 58px; display: grid; }
+.cells b { font-family: var(--mono); font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cells span { font-family: var(--mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; }
+.count.live { font-weight: 800; font-size: 1.5rem; }
+.hint { font-family: var(--mono); font-size: .75rem; text-align: center; margin-top: 18px; }
+
+/* ticker */
+.ticker { background: var(--ink); color: var(--bg); overflow: hidden; border-block: 4px solid var(--ink); transform: rotate(-1.2deg); margin-inline: -12px; }
+.ticker-track { display: flex; width: max-content; animation: scroll 26s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker span { font-weight: 800; font-size: 1.6rem; padding: 14px 28px; white-space: nowrap; text-transform: uppercase; letter-spacing: -.01em; }
+.ticker span:nth-child(even) { color: var(--accent); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+.rackcard { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 290px; padding: 22px; border: 4px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--ink); text-decoration: none; color: #101010; transition: transform .15s, box-shadow .15s; }
+.rackcard:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.rackcard h3 { margin: 6px 0 8px; font-weight: 800; font-size: 2.1rem; line-height: .95; letter-spacing: -.03em; }
+.rackcard p { margin: 0; font-size: 1.05rem; }
+.rackcard .n, .rackcard .tapme, .item .n, .item .tapme { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.rackcard .glyph { font-size: 3.4rem; line-height: 1; font-weight: 800; }
+.rackcard.c1, .rackcard.c2, .item.c1, .item.c2 { color: #fff; }
+.rackcard.c4, .item.c4 { color: var(--gold); }
+
+/* catalogue view */
+#catalog { padding-block: 40px 24px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; margin-block: 8px 28px; }
+.custombox { background: var(--paper); color: #101010; border: 4px solid var(--ink); border-radius: 22px; padding: 22px; box-shadow: 6px 6px 0 var(--ink); margin-bottom: 20px; display: grid; gap: 14px; justify-items: start; }
+.custombox p { margin: 0; font-size: 1.25rem; font-weight: 800; max-width: 34ch; }
+
+/* shop */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.cattop { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 12px; margin-bottom: 16px; }
+button.item { font: inherit; color: #101010; text-align: left; cursor: pointer; background: var(--paper); border: 4px solid var(--ink); border-radius: 18px; padding: 0; overflow: hidden; box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; width: 100%; min-width: 0; }
+button.item:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+.art, .art.c4 { position: relative; aspect-ratio: 1 / 1; max-width: 100%; display: grid; place-items: center; border: 0; border-bottom: 4px solid #101010; }
+.art .glyph { font-size: 3.6rem; font-weight: 800; line-height: 1; }
+.art .chip { position: absolute; top: 10px; left: 10px; background: #101010; color: #FCD116; font-family: var(--mono); font-size: .68rem; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; }
+.art .soon { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+.meta { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.meta b { font-weight: 800; font-size: 1.1rem; line-height: 1.15; }
+.meta span { font-family: var(--mono); font-size: .85rem; }
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgba(16, 16, 16, .62); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.overlay.right { justify-content: flex-end; padding: 0; }
+.sheet { position: relative; width: min(780px, 100%); max-height: 100%; overflow: auto; background: var(--paper); color: #101010; border: 4px solid #101010; border-radius: 22px; box-shadow: 8px 8px 0 #101010; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.martwrap { display: grid; }
+.sheet .art, .sheet .art.c4 { aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 4px solid #101010; }
+.minfo { padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.minfo h3 { margin: 0; font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: -.03em; padding-right: 36px; }
+.minfo p { margin: 0; }
+.price { font-family: var(--mono); font-weight: 700; font-size: 1.2rem; }
+.x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #101010; background: #fff; color: #101010; font: inherit; font-weight: 800; font-size: 1.2rem; cursor: pointer; z-index: 2; }
+.qty { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 700; }
+.qty button { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #101010; background: #fff; color: #101010; font: inherit; font-size: 1.3rem; font-weight: 800; cursor: pointer; }
+.qty span { min-width: 2ch; text-align: center; font-size: 1.2rem; }
+.minfo .btn { justify-self: start; }
+.drawer { width: min(420px, 100%); height: 100%; background-color: var(--bg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg transform='rotate(-14 75 75)' fill='none' stroke='%23101010' stroke-opacity='.2' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 44h12l10 40h42l9-30H48'/%3E%3C/g%3E%3Cg fill='%23101010' fill-opacity='.2'%3E%3Ccircle cx='62' cy='100' r='6' transform='rotate(-14 75 75)'/%3E%3Ccircle cx='92' cy='100' r='6' transform='rotate(-14 75 75)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 150px 150px; color: var(--fg); border-left: 4px solid #101010; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.dhead { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; background: #101010; color: #FCD116; border-bottom: 10px solid transparent; border-image: repeating-linear-gradient(90deg, #CE1126 0 28px, #FCD116 28px 56px, #006B3F 56px 84px, #101010 84px 112px) 10; }
+.dhead h3 { margin: 0; font-weight: 800; font-size: 1.8rem; letter-spacing: -.03em; }
+.dhead .x { position: static; }
+#clist { list-style: none; margin: 0; padding: 14px 20px; overflow: auto; flex: 1; display: grid; gap: 14px; align-content: start; }
+#clist li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 16px; box-shadow: 4px 4px 0 #101010; padding: 12px; }
+.thumb { width: 56px; height: 56px; border: 3px solid #101010; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; }
+.crow { margin-top: 6px; flex-wrap: wrap; gap: 10px; }
+.crow button { width: 32px; height: 32px; font-size: 1.1rem; }
+.rm { background: none; border: 0; text-decoration: underline; font-family: var(--mono); font-size: .75rem; cursor: pointer; color: #CE1126; padding: 0; }
+.crow .rm { width: auto; height: auto; min-height: 32px; border: 0; border-radius: 0; background: none; padding: 4px 6px; font-size: .8rem; margin-left: auto; white-space: nowrap; }
+.empty { color: var(--fg); padding: 0 20px; margin: 0; font-weight: 800; }
+.dfoot { padding: 16px 20px 20px; background: #101010; border-top: 4px solid #FCD116; display: grid; gap: 12px; }
+.dfoot .btn { background: #FCD116; color: #101010; border-color: #FCD116; box-shadow: 4px 4px 0 #CE1126; }
+.dfoot .btn.ghost { background: transparent; color: #FFF8E7; border-color: #FFF8E7; box-shadow: none; }
+.dfoot .btn { text-align: center; }
+.cform { display: grid; gap: 10px; }
+.total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.3rem; }
+@media (max-width: 640px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .sheet .art, .sheet .art.c4 { min-height: 190px; border-right: 0; border-bottom: 4px solid #101010; }
+}
+
+/* checkout page */
+#checkoutpage { padding-block: 40px 24px; }
+.chk { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { background: var(--paper); color: #101010; border: 4px solid #101010; border-radius: 22px; box-shadow: 6px 6px 0 #101010; padding: clamp(18px, 4vw, 28px); display: grid; gap: 14px; min-width: 0; }
+.panel h3 { margin: 0; font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; }
+.panel .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.panel textarea, .panel select { font: inherit; font-weight: 700; font-size: 1.05rem; color: #101010; background: #fff; border: 3px solid #101010; border-radius: 14px; padding: 12px 16px; width: 100%; min-width: 0; }
+.panel textarea { min-height: 84px; resize: vertical; }
+.sumrow { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; border-bottom: 2px dashed #101010; padding-bottom: 12px; }
+.sumrow b { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .chk { grid-template-columns: minmax(0, 1fr); } .panel .two { grid-template-columns: minmax(0, 1fr); } }
+
+/* sections */
+section.block { padding-block: 72px 24px; }
+h2 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.6rem); line-height: .95; letter-spacing: -.035em; margin: 0 0 10px; text-wrap: balance; }
+.sub { max-width: 52ch; margin: 0 0 32px; }
+
+/* flip cards */
+.rack { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.card { perspective: 900px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 290px; width: 100%; }
+.inner { position: relative; width: 100%; height: 290px; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
+.card[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; color: #101010; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 4px solid var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 6px 6px 0 var(--ink); overflow: hidden;
+}
+.face.back { transform: rotateY(180deg); background: var(--paper); color: #101010; }
+.face h3 { margin: 0; font-weight: 800; font-size: 2.1rem; line-height: .95; letter-spacing: -.03em; }
+.face .n { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.face p { margin: 0; font-size: 1.15rem; }
+.face .tapme { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.face .glyph { font-size: 4.2rem; line-height: 1; font-weight: 800; letter-spacing: -.06em; }
+.c1 { background: var(--red); color: #fff; }
+.c2 { background: var(--green); color: #fff; }
+.c3 { background: var(--gold); }
+.c4 { background: #101010; color: var(--gold); border-color: var(--paper); }
+.card:hover .inner { transform: translateY(-6px); }
+.card[aria-pressed="true"]:hover .inner { transform: rotateY(180deg) translateY(-6px); }
+
+/* tag sign-up */
+.maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; background: var(--paper); color: #101010; border: 4px solid var(--ink); border-radius: 28px; padding: clamp(20px, 5vw, 48px); box-shadow: 10px 10px 0 var(--ink); }
+.form { display: grid; gap: 14px; margin-top: 18px; }
+label { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 6px; }
+input[type="text"] {
+  font: inherit; font-weight: 800; font-size: 1.1rem; color: #101010; background: #fff;
+  border: 3px solid #101010; border-radius: 14px; padding: 12px 16px; width: 100%; min-width: 0;
+}
+input[type="text"]:disabled { opacity: .6; }
+.fine { font-family: var(--mono); font-size: .75rem; margin: 0; }
+.msg { font-family: var(--mono); font-size: .85rem; font-weight: 700; min-height: 1.4em; margin: 0; }
+.msg.bad { color: var(--red); }
+.out { display: grid; place-items: center; min-width: 0; }
+.mini {
+  width: min(100%, 300px); background: var(--green); color: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 22px;
+  transform: rotate(3deg); box-shadow: 6px 6px 0 var(--ink);
+}
+.mini.pop { animation: pop .5s; }
+@keyframes pop { 0% { transform: rotate(-6deg) scale(.9); } 100% { transform: rotate(3deg) scale(1); } }
+.mini .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+.mini .num { font-weight: 800; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; letter-spacing: -.03em; margin: 8px 0 6px; color: var(--gold); word-break: break-word; }
+.mini .who { font-weight: 800; font-size: 1.4rem; line-height: 1.1; margin: 0 0 12px; word-break: break-word; }
+.mini .row { display: flex; justify-content: space-between; gap: 12px; border-top: 3px dashed #fff; padding-top: 10px; font-family: var(--mono); font-size: .8rem; }
+
+/* owner list */
+.ownerbox { background: var(--paper); color: #101010; border: 4px solid var(--ink); border-radius: 22px; padding: 22px; box-shadow: 6px 6px 0 var(--ink); }
+.ownerbox ol { margin: 14px 0; padding-left: 0; list-style: none; display: grid; gap: 8px; max-height: 360px; overflow: auto; }
+.ownerbox li { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; border-bottom: 2px dashed #101010; padding-bottom: 8px; min-width: 0; }
+.ownerbox li b { font-family: var(--mono); color: var(--red); }
+.ownerbox li span { overflow-wrap: anywhere; }
+
+/* palette picker */
+.palette { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--fg); cursor: pointer; padding: 0; transition: transform .15s; }
+.sw:hover { transform: scale(1.18); }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--fg); }
+
+/* footer */
+footer { padding-block: 72px 40px; }
+.foot { background: var(--ink); color: var(--paper); border-radius: 28px; padding: clamp(24px, 5vw, 48px); display: grid; gap: 18px; }
+.foot .big { font-weight: 800; font-size: clamp(2.4rem, 9vw, 5.5rem); line-height: .9; letter-spacing: -.045em; margin: 0; }
+.foot .big em { font-style: normal; color: var(--bg); }
+.foot small { font-family: var(--mono); font-size: .78rem; opacity: .85; }
+
+@media (max-width: 760px) {
+  .hero-grid, .maker { grid-template-columns: minmax(0, 1fr); }
+  .tag-stage { min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<div class="bgtext" aria-hidden="true"><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span><span>Keeping the culture alive &middot; Keeping the culture alive &middot; Keeping the culture alive &middot; </span></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">Heritage.</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#rack">Racks</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="barr">
+      <span class="pill"><span class="dot"></span>Coming soon</span>
+      <a class="apply" id="applybtn" href="#maker">Apply for tag</a>
+      <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Thrift &middot; Pre-loved &middot; Customs</p>
+      <h1 aria-label="Heritage"><span class="L L1" aria-hidden="true">H</span><span class="L L2" aria-hidden="true">E</span><span class="L L3" aria-hidden="true">R</span><span class="L L4" aria-hidden="true">I</span><span class="L L5" aria-hidden="true">T</span><span class="L L6" aria-hidden="true">A</span><span class="L L7" aria-hidden="true">G</span><span class="L L8" aria-hidden="true">E</span></h1>
+      <p class="lede">Pre-loved pieces with a past, plus customs made your way. The first drop is on its way.</p>
+      <div class="btns">
+        <a class="btn" href="#rack">Peek at the racks</a>
+        <a class="btn ghost" href="#maker">Get your tag</a>
+      </div>
+    </div>
+    <div class="tag-stage">
+      <div>
+        <button class="swing" id="swing" type="button" aria-label="Swing the price tag">
+          <div class="string"></div>
+          <div class="tag">
+            <div class="k">Heritage &middot; Drop 001</div>
+            <div class="big">Coming<br>Soon</div>
+            <div class="price">PRICE: WORTH THE WAIT</div>
+          </div>
+        </button>
+        <p class="hint">Tap the tag. Give it a swing.</p>
+        <div class="count" id="count" hidden>
+          <div class="cl">Drop 001 in</div>
+          <div class="cells">
+            <div><b id="cd-d">0</b><span>Days</span></div>
+            <div><b id="cd-h">0</b><span>Hours</span></div>
+            <div><b id="cd-m">0</b><span>Mins</span></div>
+            <div><b id="cd-s">0</b><span>Secs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="track"></div>
+  </div>
+
+  <section class="block wrap" id="about">
+    <h2>Our story.</h2>
+    <p class="sub">HERITAGE is a Ghanaian thrift brand built on one idea: good clothes and good culture should never be thrown away. Every piece is pre-loved, picked by hand and one of one. We start with tops, from vintage tees to button-ups, plus Town Boy fits and customs made for you. Keeping the culture alive means giving clothes a second life.</p>
+    <div class="pillars">
+      <div><b>Pre-loved</b><p>Every piece has been worn before and is ready for its next story.</p></div>
+      <div><b>One of one</b><p>When a piece is gone, it is gone. No restocks.</p></div>
+      <div><b>Made for you</b><p>Customs: any design you want will be done for you.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="rack">
+    <h2>Four racks. Pick one.</h2>
+    <p class="sub">Open a rack to see its catalogue. Every thrift piece is pre-loved, and every one is one of one.</p>
+    <div class="rack">
+      <a class="rackcard c1" href="#vintage-tees">
+        <span class="n">Rack 01</span>
+        <div><div class="glyph">&#9733;</div><h3>Vintage Tees</h3><p>Faded band shirts, old-school sports tees and soft worn-in basics.</p></div>
+        <span class="tapme">Open the rack &rarr;</span>
+      </a>
+      <a class="rackcard c2" href="#button-ups">
+        <span class="n">Rack 02</span>
+        <div><div class="glyph">&#9670;</div><h3>Button-Ups</h3><p>Printed shirts, linen button-ups and crisp collars with a story.</p></div>
+        <span class="tapme">Open the rack &rarr;</span>
+      </a>
+      <a class="rackcard c3" href="#town-boy">
+        <span class="n">Rack 03</span>
+        <div><div class="glyph">&#9679;</div><h3>Town Boy</h3><p>Laid-back, street-ready tops for the everyday town boy.</p></div>
+        <span class="tapme">Open the rack &rarr;</span>
+      </a>
+      <a class="rackcard c4" href="#customs">
+        <span class="n">Rack 04</span>
+        <div><div class="glyph">&#10022;</div><h3>Customs</h3><p>Any design you want will be done for you. Bring the idea, we make the top.</p></div>
+        <span class="tapme">Open the rack &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block wrap" id="maker">
+    <div class="maker">
+      <div>
+        <h2>Get your Heritage tag.</h2>
+        <p class="sub" style="margin-bottom:0">Apply and you get your own tag number, yours for life. Pick a tag name, it is what you will use on the site, and leave an email or phone number so we can send you updates.</p>
+        <form class="form" id="form" autocomplete="off" novalidate>
+          <div>
+            <label for="name">Your tag name</label>
+            <input id="name" type="text" maxlength="20" placeholder="e.g. kofi_thrifts">
+          </div>
+          <div>
+            <label for="contact">Email or phone number</label>
+            <input id="contact" type="text" maxlength="60" placeholder="you@email.com or +233 ...">
+          </div>
+          <button class="btn" id="apply" type="submit">Apply for my tag</button>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <p class="fine">We only use this to send Heritage updates.</p>
+        </form>
+      </div>
+      <div class="out">
+        <div class="mini" id="mini" aria-live="polite">
+          <div class="k" id="mk">Your tag will look like this</div>
+          <div class="num" id="num">HTG-0000</div>
+          <div class="who" id="who">your_tag_name</div>
+          <div class="row"><span>Yours for life</span><span>Drop 001</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <h2>Questions.</h2>
+    <p class="sub">Quick answers before the first drop.</p>
+    <div class="faq">
+      <details><summary>When does Heritage launch?</summary><p>Drop 001 is on 28 May 2027. Until then you can browse the racks, claim your tag and message us.</p></details>
+      <details><summary>What is a tag number?</summary><p>It is your own number, like HTG-0427, given when you apply for a tag. It is yours for life.</p></details>
+      <details><summary>Are the pieces new?</summary><p>No. Every thrift piece is pre-loved and one of one, so once it is sold it is gone.</p></details>
+      <details><summary>How do I order?</summary><p>Add pieces to your cart and go to checkout with your delivery details. We will contact you to confirm your order and delivery. You can also order on WhatsApp.</p></details>
+      <details><summary>Do you make custom designs?</summary><p>Yes. Any design you want will be done for you. Message us on WhatsApp with your idea.</p></details>
+      <details><summary>How do I reach you?</summary><p>WhatsApp on 055 185 3844, or Instagram at @qwajujx.</p></details>
+    </div>
+  </section>
+
+  <section class="block wrap" id="contact">
+    <h2>Say hello.</h2>
+    <p class="sub">Questions, ideas for a custom piece, or just want to say hi? Send us a message.</p>
+    <div class="contactgrid">
+      <form class="panel" id="contactform" novalidate>
+        <div><label for="ct-name">Your name</label><input id="ct-name" type="text" maxlength="40" placeholder="e.g. Ama"></div>
+        <div><label for="ct-msg">Message</label><textarea id="ct-msg" maxlength="400" placeholder="What would you like to say?"></textarea></div>
+        <a class="btn wa" id="ct-send" target="_blank" rel="noopener" style="justify-self:start;text-align:center">Send on WhatsApp</a>
+        <p class="fine">This opens WhatsApp with your message ready to send.</p>
+      </form>
+      <div class="panel">
+        <h3>Find us</h3>
+        <p>WhatsApp: <b>055 185 3844</b></p>
+        <p>Instagram: <a href="https://instagram.com/qwajujx" target="_blank" rel="noopener"><b>@qwajujx</b></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="owner" hidden>
+    <div class="ownerbox">
+      <h2 style="font-size:2rem">Sign-ups</h2>
+      <p class="fine">Only you can see this list. <span id="ocount">0 so far.</span></p>
+      <ol id="olist"></ol>
+      <h2 style="font-size:2rem;margin-top:28px">Orders</h2>
+      <p class="fine">Only you can see this list. <span id="oocount">0 so far.</span></p>
+      <ol id="oorders"></ol>
+      <button class="btn ghost" id="ocopy" type="button" style="color:#101010;border-color:#101010;box-shadow:4px 4px 0 #101010">Copy all</button>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <h2>Pick your mood.</h2>
+    <p class="sub">Gold, red or green. Change the mood of the page.</p>
+    <div class="palette" id="palette">
+      <span>Mood</span>
+      <button class="sw" type="button" data-bg="#FCD116" data-accent="#CE1126" data-fg="#101010" style="background:#FCD116" aria-label="Gold" aria-pressed="true"></button>
+      <button class="sw" type="button" data-bg="#CE1126" data-accent="#FCD116" data-fg="#FFF8E7" style="background:#CE1126" aria-label="Red" aria-pressed="false"></button>
+      <button class="sw" type="button" data-bg="#006B3F" data-accent="#FCD116" data-fg="#FFF8E7" style="background:#006B3F" aria-label="Green" aria-pressed="false"></button>
+    </div>
+  </section>
+  <section class="block wrap" id="privacywrap">
+    <details class="policy" id="privacy">
+      <summary>Privacy policy</summary>
+      <p><b>What we collect.</b> When you apply for a tag we collect your tag name and your email or phone number. When you place an order we collect your name, phone number, optional email, delivery address, town, region and delivery notes. Messages you send on WhatsApp or Instagram are handled by those apps under their own policies.</p>
+      <p><b>Why.</b> To give you your tag, send Heritage updates, and confirm and deliver your order.</p>
+      <p><b>Who sees it.</b> Your details are kept for Heritage and are only visible to the owner of Heritage. We do not sell your details.</p>
+      <p><b>Your cart.</b> Your cart is saved only on your own device.</p>
+      <p><b>Removing your details.</b> Message us on WhatsApp on 055 185 3844 and we will remove them.</p>
+    </details>
+  </section>
+</main>
+
+<section class="block wrap" id="catalog" hidden></section>
+<section class="block wrap" id="checkoutpage" hidden></section>
+
+<footer class="wrap">
+  <div class="foot">
+    <p class="big">Worn before.<br><em>Loved again.</em></p>
+    <small>Instagram: <a href="https://instagram.com/qwajujx" target="_blank" rel="noopener">@qwajujx</a></small>
+    <small><a href="#privacy" style="color:inherit">Privacy policy</a> &middot; <a href="#top" style="color:inherit">Back to top &uarr;</a></small>
+    <small>&copy; Heritage Thrift. The first drop is coming soon.</small>
+  </div>
+</footer>
+
+<a class="igfab" href="https://instagram.com/qwajujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram, qwajujx"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
+
+<div class="overlay" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <button class="x" id="mclose" type="button" aria-label="Close">&times;</button>
+    <div class="martwrap" id="martwrap"></div>
+    <div class="minfo">
+      <p class="eyebrow" id="mrack" style="margin:0"></p>
+      <h3 id="mtitle"></h3>
+      <p id="mdesc"></p>
+      <p class="price" id="mprice"></p>
+      <p class="fine" id="mstock"></p>
+      <div class="qty" id="mqtyrow">
+        <button id="mminus" type="button" aria-label="Fewer">&minus;</button>
+        <span id="mqty" aria-live="polite">1</span>
+        <button id="mplus" type="button" aria-label="More">+</button>
+      </div>
+      <button class="btn" id="madd" type="button">Add to cart</button>
+      <a class="btn wa" id="mwa" target="_blank" rel="noopener" hidden>Request on WhatsApp</a>
+      <button class="btn ghost" id="mview" type="button" hidden>View cart</button>
+      <p class="msg" id="mmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay right" id="cartov" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+    <div class="dhead">
+      <h3 id="ctitle">Your cart</h3>
+      <button class="x" id="cclose" type="button" aria-label="Close cart">&times;</button>
+    </div>
+    <ul id="clist"></ul>
+    <p class="empty" id="cempty">Your cart is empty.</p>
+    <div class="dfoot">
+      <button class="btn" id="ccheckout" type="button">Checkout</button>
+      <button class="btn ghost" id="ckeep" type="button">Keep shopping</button>
+    </div>
+  </aside>
+</div>
+
+<a class="wafab" href="https://wa.me/233551853844?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="Chat with Heritage on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // ticker
+  var words = ['Coming soon', 'Customs', 'Thrift', 'Pre-loved', 'One of one', 'Heritage', 'Drop 001'];
+  var html = '';
+  for (var r = 0; r < 2; r++) for (var i = 0; i < words.length; i++) html += '<span>' + words[i] + ' &#10038;</span>';
+  document.getElementById('track').innerHTML = html;
+
+  // swing the tag
+  var sw = document.getElementById('swing');
+  sw.addEventListener('click', function () {
+    sw.classList.remove('kick');
+    void sw.offsetWidth;
+    sw.classList.add('kick');
+  });
+  sw.addEventListener('animationend', function (e) {
+    if (e.animationName === 'kick') sw.classList.remove('kick');
+  });
+
+  // flip cards
+  var cards = document.querySelectorAll('.card');
+  for (var c = 0; c < cards.length; c++) {
+    cards[c].addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  }
+
+  // launch countdown. Set LAUNCH to a date such as '2027-03-01T00:00:00Z' to show it.
+  var LAUNCH = '2027-05-28T00:00:00Z';
+  (function () {
+    var box = document.getElementById('count');
+    if (!LAUNCH || !box) return;
+    var end = new Date(LAUNCH).getTime();
+    if (isNaN(end)) return;
+    box.hidden = false;
+    function put(id, n) { document.getElementById(id).textContent = String(n); }
+    var t = null;
+    function tick() {
+      var diff = end - Date.now();
+      if (diff <= 0) { box.textContent = 'Drop 001 is live!'; box.className = 'count live'; clearInterval(t); return; }
+      var sec = Math.floor(diff / 1000);
+      put('cd-d', Math.floor(sec / 86400));
+      put('cd-h', Math.floor(sec % 86400 / 3600));
+      put('cd-m', Math.floor(sec % 3600 / 60));
+      put('cd-s', sec % 60);
+    }
+    t = setInterval(tick, 1000);
+    tick();
+  })();
+
+  // menu
+  var menuBtn = document.getElementById('menubtn');
+  var navEl = document.getElementById('nav');
+  menuBtn.addEventListener('click', function () {
+    var open = navEl.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navEl.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // contact form
+  var ctName = document.getElementById('ct-name');
+  var ctMsg = document.getElementById('ct-msg');
+  var ctSend = document.getElementById('ct-send');
+  function ctLink() {
+    var t = 'Hi Heritage! ' + (ctMsg.value.trim() || '') + (ctName.value.trim() ? '\n\n- ' + ctName.value.trim() : '');
+    ctSend.href = 'https://wa.me/233551853844?text=' + encodeURIComponent(t);
+  }
+  ctLink();
+  ctName.addEventListener('input', ctLink);
+  ctMsg.addEventListener('input', ctLink);
+  document.getElementById('contactform').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  // palette
+  var swatches = document.querySelectorAll('.sw');
+  for (var s = 0; s < swatches.length; s++) {
+    swatches[s].addEventListener('click', function () {
+      for (var j = 0; j < swatches.length; j++) swatches[j].setAttribute('aria-pressed', 'false');
+      this.setAttribute('aria-pressed', 'true');
+      root.style.setProperty('--bg', this.getAttribute('data-bg'));
+      root.style.setProperty('--accent', this.getAttribute('data-accent'));
+      root.style.setProperty('--fg', this.getAttribute('data-fg'));
+    });
+  }
+
+  // shop
+  var RACKS = {
+    'vintage-tees': { n: '01', title: 'Vintage Tees', cls: 'c1', glyph: '★', desc: 'Faded band shirts, old-school sports tees and soft worn-in basics.' },
+    'button-ups': { n: '02', title: 'Button-Ups', cls: 'c2', glyph: '◆', desc: 'Printed shirts, linen button-ups and crisp collars with a story.' },
+    'town-boy': { n: '03', title: 'Town Boy', cls: 'c3', glyph: '●', desc: 'Laid-back, street-ready tops for the everyday town boy.' },
+    'customs': { n: '04', title: 'Customs', cls: 'c4', glyph: '✦', desc: 'Any design you want will be done for you.' }
+  };
+  var homeEl = document.getElementById('top');
+  var catEl = document.getElementById('catalog');
+  var WA = 'https://wa.me/233551853844?text=';
+  var CUR = 'GH₵ ';
+  var BASE = { 'vintage-tees': 80, 'button-ups': 120, 'town-boy': 100, 'customs': 0 };
+  var KINDS = { 'vintage-tees': 'Vintage Tee', 'button-ups': 'Button-Up', 'town-boy': 'Town Boy Top', 'customs': 'Custom Design' };
+  var PRODUCTS = {}, ORDER = {};
+  Object.keys(RACKS).forEach(function (key) {
+    ORDER[key] = [];
+    for (var i = 1; i <= 6; i++) {
+      var id = key + '-' + i;
+      PRODUCTS[id] = { id: id, rack: key, name: KINDS[key] + ' ' + ('0' + i).slice(-2), price: BASE[key], stock: 1 + (i % 3), custom: key === 'customs' };
+      ORDER[key].push(id);
+    }
+  });
+
+  var modal = document.getElementById('modal');
+  var cartOv = document.getElementById('cartov');
+  var lastFocus = null, current = null, mqty = 1;
+  var cart = [];
+  try {
+    var raw = JSON.parse(localStorage.getItem('heritageCart') || '[]');
+    if (Array.isArray(raw)) {
+      raw.forEach(function (c) {
+        if (c && PRODUCTS[c.id] && c.qty > 0) cart.push({ id: c.id, qty: Math.min(PRODUCTS[c.id].stock, Math.floor(c.qty)) });
+      });
+    }
+  } catch (e) { cart = []; }
+
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function money(n) { return CUR + (n % 1 ? n.toFixed(2) : String(n)); }
+  function saveCart() { try { localStorage.setItem('heritageCart', JSON.stringify(cart)); } catch (e) {} }
+  function cartCount() { return cart.reduce(function (a, c) { return a + c.qty; }, 0); }
+  function cartTotal() { return cart.reduce(function (a, c) { return a + c.qty * PRODUCTS[c.id].price; }, 0); }
+  function inCart(id) { for (var i = 0; i < cart.length; i++) if (cart[i].id === id) return cart[i]; return null; }
+  function refreshCount() {
+    var els = document.querySelectorAll('.cartcount');
+    for (var i = 0; i < els.length; i++) els[i].textContent = String(cartCount());
+  }
+  function openOverlay(ov, focusEl, trigger) {
+    lastFocus = trigger || document.activeElement;
+    ov.hidden = false;
+    if (focusEl) focusEl.focus();
+  }
+  function closeOverlay(ov) {
+    if (ov.hidden) return;
+    ov.hidden = true;
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+  }
+  function art(p) {
+    var r = RACKS[p.rack];
+    var d = mk('div', 'art ' + r.cls);
+    d.appendChild(mk('div', 'glyph', r.glyph));
+    d.appendChild(mk('span', 'chip', 'Sample'));
+    d.appendChild(mk('span', 'soon', 'Photo coming soon'));
+    return d;
+  }
+
+  // item window
+  var mqtyEl = document.getElementById('mqty');
+  var maddEl = document.getElementById('madd');
+  var mmsgEl = document.getElementById('mmsg');
+  function remaining() { var l = inCart(current.id); return current.stock - (l ? l.qty : 0); }
+  function syncQty() {
+    var rem = remaining();
+    if (mqty > rem) mqty = rem;
+    if (mqty < 1 && rem > 0) mqty = 1;
+    mqtyEl.textContent = String(mqty);
+    maddEl.disabled = rem < 1;
+  }
+  function openItem(p, trigger) {
+    current = p; mqty = 1;
+    var r = RACKS[p.rack];
+    var wrap = document.getElementById('martwrap');
+    wrap.textContent = '';
+    wrap.appendChild(art(p));
+    document.getElementById('mrack').textContent = 'Rack ' + r.n + ' · ' + r.title;
+    document.getElementById('mtitle').textContent = p.name;
+    document.getElementById('mdesc').textContent = p.custom ? 'An example of a custom design. Tell us your idea and we will make it for you.' : r.desc + ' One of one, pre-loved.';
+    document.getElementById('mprice').hidden = true;
+    document.getElementById('mstock').textContent = p.custom ? '' : 'Available: ' + p.stock;
+    document.getElementById('mqtyrow').hidden = p.custom;
+    maddEl.hidden = p.custom;
+    var wa = document.getElementById('mwa');
+    wa.hidden = !p.custom;
+    wa.href = WA + encodeURIComponent('Hi Heritage! I would like a custom design like ' + p.name + '.');
+    document.getElementById('mview').hidden = true;
+    mmsgEl.textContent = '';
+    mmsgEl.className = 'msg';
+    if (!p.custom) syncQty();
+    openOverlay(modal, document.getElementById('mclose'), trigger);
+  }
+  document.getElementById('mminus').addEventListener('click', function () {
+    if (mqty > 1) { mqty--; mqtyEl.textContent = String(mqty); }
+  });
+  document.getElementById('mplus').addEventListener('click', function () {
+    if (mqty < remaining()) { mqty++; mqtyEl.textContent = String(mqty); }
+  });
+  maddEl.addEventListener('click', function () {
+    var rem = remaining();
+    if (rem < 1) { mmsgEl.textContent = 'All available pieces are already in your cart.'; mmsgEl.className = 'msg bad'; return; }
+    var add = Math.min(mqty, rem);
+    var line = inCart(current.id);
+    if (line) line.qty += add; else cart.push({ id: current.id, qty: add });
+    saveCart(); refreshCount(); syncQty();
+    mmsgEl.className = 'msg';
+    mmsgEl.textContent = 'Added to cart. You have ' + inCart(current.id).qty + ' of this in your cart.';
+    document.getElementById('mview').hidden = false;
+  });
+  document.getElementById('mview').addEventListener('click', function () {
+    var t = lastFocus;
+    modal.hidden = true;
+    openCart(t);
+  });
+  document.getElementById('mclose').addEventListener('click', function () { closeOverlay(modal); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeOverlay(modal); });
+
+  // cart drawer
+  var placing = false, lastRack = null, lastOrder = null;
+  function renderCart() {
+    var list = document.getElementById('clist');
+    list.textContent = '';
+    cart.forEach(function (line) {
+      var p = PRODUCTS[line.id];
+      var r = RACKS[p.rack];
+      var li = mk('li');
+      li.appendChild(mk('div', 'thumb ' + r.cls, r.glyph));
+      var body = mk('div');
+      body.appendChild(mk('b', null, p.name));
+      body.appendChild(mk('div', 'fine', p.custom ? 'Custom design' : 'Pre-loved, one of one'));
+      var row = mk('div', 'qty crow');
+      var minus = mk('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Fewer ' + p.name);
+      var num = mk('span', null, String(line.qty));
+      var plus = mk('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'More ' + p.name);
+      var rm = mk('button', 'rm', 'Remove'); rm.type = 'button';
+      minus.addEventListener('click', function () {
+        line.qty--;
+        if (line.qty < 1) cart.splice(cart.indexOf(line), 1);
+        saveCart(); refreshCount(); renderCart();
+      });
+      plus.addEventListener('click', function () {
+        if (line.qty < p.stock) { line.qty++; saveCart(); refreshCount(); renderCart(); }
+      });
+      rm.addEventListener('click', function () {
+        cart.splice(cart.indexOf(line), 1);
+        saveCart(); refreshCount(); renderCart();
+      });
+      row.appendChild(minus); row.appendChild(num); row.appendChild(plus); row.appendChild(rm);
+      body.appendChild(row);
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+    var empty = cart.length === 0;
+    document.getElementById('cempty').hidden = !empty;
+    document.getElementById('ccheckout').hidden = empty;
+  }
+  function orderLines() { return cart.map(function (l) { return l.qty + ' x ' + PRODUCTS[l.id].name; }); }
+  function openCart(trigger) {
+    renderCart();
+    openOverlay(cartOv, document.getElementById('cclose'), trigger);
+  }
+  document.getElementById('ccheckout').addEventListener('click', function () {
+    cartOv.hidden = true;
+    if (location.hash === '#checkout') route(); else location.hash = 'checkout';
+  });
+
+  // checkout page
+  var REGIONS = ['Ahafo', 'Ashanti', 'Bono', 'Bono East', 'Central', 'Eastern', 'Greater Accra', 'North East', 'Northern', 'Oti', 'Savannah', 'Upper East', 'Upper West', 'Volta', 'Western', 'Western North'];
+  var chkEl = document.getElementById('checkoutpage');
+  function field(wrap, id, label, ph, max) {
+    var d = mk('div');
+    var l = mk('label', null, label); l.setAttribute('for', id);
+    var i = document.createElement('input');
+    i.type = 'text'; i.id = id; i.maxLength = max; i.placeholder = ph;
+    d.appendChild(l); d.appendChild(i); wrap.appendChild(d);
+    return i;
+  }
+  function renderCheckout() {
+    chkEl.textContent = '';
+    var back = mk('a', 'btn ghost', lastOrder ? '← Back to racks' : '← Keep shopping');
+    back.href = lastRack ? '#' + lastRack : '#rack';
+    back.style.display = 'inline-block';
+    back.style.marginBottom = '28px';
+    chkEl.appendChild(back);
+
+    if (lastOrder) {
+      var o = lastOrder;
+      chkEl.appendChild(mk('h2', null, 'Order placed.'));
+      var box = mk('div', 'panel');
+      box.style.maxWidth = '640px';
+      box.appendChild(mk('p', 'price', 'Order number: ' + o.no));
+      box.appendChild(mk('p', null, 'Thank you, ' + o.name + '. We will call you on ' + o.phone + ' to confirm your order and delivery.'));
+      box.appendChild(mk('p', 'fine', 'Delivering to: ' + [o.address, o.city, o.region].filter(Boolean).join(', ')));
+      o.items.forEach(function (it) { box.appendChild(mk('p', null, it.qty + ' x ' + it.name)); });
+      var again = mk('a', 'btn', 'Back to racks');
+      again.href = '#rack'; again.style.justifySelf = 'start';
+      box.appendChild(again);
+      chkEl.appendChild(box);
+      return;
+    }
+
+    chkEl.appendChild(mk('h2', null, 'Checkout'));
+    if (!cart.length) {
+      chkEl.appendChild(mk('p', 'sub', 'Your cart is empty. Pick something from the racks first.'));
+      return;
+    }
+    chkEl.appendChild(mk('p', 'sub', 'Tell us where to deliver. We will call you to confirm your order.'));
+    var grid = mk('div', 'chk');
+    var form = mk('form', 'panel');
+    form.noValidate = true; form.autocomplete = 'on';
+    form.appendChild(mk('h3', null, 'Delivery details'));
+    var F = {};
+    var two1 = mk('div', 'two');
+    F.name = field(two1, 'chk-name', 'Full name', 'e.g. Kofi Mensah', 60);
+    F.phone = field(two1, 'chk-phone', 'Phone number', '+233 ...', 20);
+    form.appendChild(two1);
+    var one = mk('div'); form.appendChild(one);
+    F.email = field(one, 'chk-email', 'Email (optional)', 'you@email.com', 80);
+    var two2 = mk('div'); form.appendChild(two2);
+    F.address = field(two2, 'chk-address', 'Delivery address', 'House number, street, landmark', 120);
+    var two3 = mk('div', 'two'); form.appendChild(two3);
+    F.city = field(two3, 'chk-city', 'Town or city', 'e.g. Accra', 40);
+    var rd = mk('div');
+    var rl = mk('label', null, 'Region'); rl.setAttribute('for', 'chk-region');
+    var sel = document.createElement('select'); sel.id = 'chk-region';
+    REGIONS.forEach(function (r) { var op = document.createElement('option'); op.value = r; op.textContent = r; if (r === 'Greater Accra') op.selected = true; sel.appendChild(op); });
+    rd.appendChild(rl); rd.appendChild(sel); two3.appendChild(rd);
+    var nd = mk('div');
+    var nl = mk('label', null, 'Delivery notes (optional)'); nl.setAttribute('for', 'chk-notes');
+    var ta = document.createElement('textarea'); ta.id = 'chk-notes'; ta.maxLength = 200; ta.placeholder = 'Gate colour, nearest junction, best time to call';
+    nd.appendChild(nl); nd.appendChild(ta); form.appendChild(nd);
+    var msg = mk('p', 'msg'); msg.setAttribute('aria-live', 'polite'); form.appendChild(msg);
+    var place = mk('button', 'btn', 'Place order'); place.type = 'submit'; place.style.justifySelf = 'start';
+    form.appendChild(place);
+    var wa = mk('a', 'btn wa', 'Send this order on WhatsApp instead');
+    wa.target = '_blank'; wa.rel = 'noopener'; wa.style.justifySelf = 'start'; wa.style.textAlign = 'center';
+    form.appendChild(wa);
+
+    function vals() {
+      return { name: F.name.value.trim(), phone: F.phone.value.trim(), email: F.email.value.trim(), address: F.address.value.trim(), city: F.city.value.trim(), region: sel.value, notes: ta.value.trim() };
+    }
+    function waLink() {
+      var v = vals();
+      var t = 'Hi Heritage! I would like to order:\n' + orderLines().join('\n') + '\n\nName: ' + v.name + '\nPhone: ' + v.phone + '\nAddress: ' + [v.address, v.city, v.region].filter(Boolean).join(', ') + (v.notes ? '\nNotes: ' + v.notes : '');
+      wa.href = WA + encodeURIComponent(t);
+    }
+    waLink();
+    form.addEventListener('input', waLink);
+    form.addEventListener('change', waLink);
+    function say(t, bad) { msg.textContent = t; msg.className = 'msg' + (bad ? ' bad' : ''); }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (placing) return;
+      var v = vals();
+      var dg = v.phone.replace(/[^0-9]/g, '');
+      if (!v.name) { say('Add your full name.', true); F.name.focus(); return; }
+      if (!/^[+0-9\s()\-]+$/.test(v.phone) || dg.length < 7 || dg.length > 15) { say('Enter a valid phone number.', true); F.phone.focus(); return; }
+      if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { say('That email does not look right.', true); F.email.focus(); return; }
+      if (!v.address) { say('Add your delivery address.', true); F.address.focus(); return; }
+      if (!v.city) { say('Add your town or city.', true); F.city.focus(); return; }
+      if (!cart.length) return;
+      var uid = null;
+      if (db && userCap) { try { uid = await userCap.id(); } catch (e1) { uid = null; } }
+      if (!db || !uid) { say('Online orders are not open for you here. Use the WhatsApp button below to send this order.', true); return; }
+      placing = true; place.disabled = true; say('Placing your order...', false);
+      try {
+        var oref = db.doc('orders/' + uid);
+        var snap = await oref.get();
+        var oldList = snap.exists && snap.data() && Array.isArray(snap.data().list) ? snap.data().list.slice(-40) : [];
+        var no = 'ORD-' + Date.now().toString(36).toUpperCase();
+        var items = cart.map(function (l) { return { name: PRODUCTS[l.id].name, qty: l.qty }; });
+        var order = { no: no, name: v.name, phone: v.phone, contact: v.phone, email: v.email, address: v.address, city: v.city, region: v.region, notes: v.notes, at: Date.now(), items: items };
+        oldList.push(order);
+        await oref.set({ list: oldList });
+        cart = []; saveCart(); refreshCount();
+        lastOrder = order;
+        placing = false;
+        renderCheckout();
+        window.scrollTo(0, 0);
+        return;
+      } catch (err) {
+        say('We could not place your order here. Please use the WhatsApp button below.', true);
+      }
+      placing = false; place.disabled = false;
+    });
+    grid.appendChild(form);
+
+    var sum = mk('aside', 'panel');
+    sum.appendChild(mk('h3', null, 'Your order'));
+    cart.forEach(function (l) {
+      var pr = PRODUCTS[l.id], rk = RACKS[pr.rack];
+      var row = mk('div', 'sumrow');
+      row.appendChild(mk('div', 'thumb ' + rk.cls, rk.glyph));
+      var tx = mk('div');
+      tx.appendChild(mk('b', null, pr.name));
+      tx.appendChild(mk('div', 'fine', 'Quantity: ' + l.qty));
+      row.appendChild(tx);
+      sum.appendChild(row);
+    });
+    var edit = mk('button', 'btn ghost', 'Edit cart');
+    edit.type = 'button'; edit.style.justifySelf = 'start';
+    edit.style.cssText += ';color:#101010;border-color:#101010;box-shadow:4px 4px 0 #101010';
+    edit.addEventListener('click', function () { openCart(edit); });
+    sum.appendChild(edit);
+    grid.appendChild(sum);
+    chkEl.appendChild(grid);
+  }
+
+  document.getElementById('cclose').addEventListener('click', function () { closeOverlay(cartOv); });
+  document.getElementById('ckeep').addEventListener('click', function () { closeOverlay(cartOv); });
+  cartOv.addEventListener('click', function (e) { if (e.target === cartOv) closeOverlay(cartOv); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) closeOverlay(modal);
+    else if (!cartOv.hidden) closeOverlay(cartOv);
+  });
+
+  // catalogue page
+  function renderCat(key) {
+    var r = RACKS[key];
+    lastRack = key;
+    catEl.textContent = '';
+    var top = mk('div', 'cattop');
+    var back = mk('a', 'btn ghost', '← Back to racks');
+    back.href = '#rack';
+    var cb = mk('button', 'btn');
+    cb.type = 'button';
+    cb.appendChild(document.createTextNode('Cart ('));
+    cb.appendChild(mk('span', 'cartcount', String(cartCount())));
+    cb.appendChild(document.createTextNode(')'));
+    cb.addEventListener('click', function () { openCart(cb); });
+    top.appendChild(back); top.appendChild(cb);
+    catEl.appendChild(top);
+    catEl.appendChild(mk('p', 'eyebrow', 'Rack ' + r.n));
+    catEl.appendChild(mk('h2', null, r.title));
+    catEl.appendChild(mk('p', 'sub', r.desc));
+    if (key === 'customs') {
+      var box = mk('div', 'custombox');
+      box.appendChild(mk('p', null, 'Tell us the design you want and we will make it for you.'));
+      var go = mk('a', 'btn wa', 'Send your idea on WhatsApp');
+      go.href = WA + encodeURIComponent('Hi Heritage! I want a custom design.');
+      go.target = '_blank'; go.rel = 'noopener';
+      box.appendChild(go);
+      catEl.appendChild(box);
+    }
+    catEl.appendChild(mk('p', 'fine', 'These are sample listings while we get Drop 001 ready. Tap a piece to see its details.'));
+    var grid = mk('div', 'items');
+    ORDER[key].forEach(function (id) {
+      var p = PRODUCTS[id];
+      var b = mk('button', 'item');
+      b.type = 'button';
+      b.appendChild(art(p));
+      var meta = mk('div', 'meta');
+      meta.appendChild(mk('b', null, p.name));
+      meta.appendChild(mk('span', null, p.custom ? 'Custom made' : 'One of one'));
+      b.appendChild(meta);
+      b.addEventListener('click', function () { openItem(p, b); });
+      grid.appendChild(b);
+    });
+    catEl.appendChild(grid);
+    catEl.appendChild(mk('p', 'sub', 'Get your tag to be first in line when Drop 001 goes live.'));
+    var tagBtn = mk('a', 'btn', 'Get your tag');
+    tagBtn.href = '#maker';
+    tagBtn.style.display = 'inline-block';
+    catEl.appendChild(tagBtn);
+  }
+  function route() {
+    modal.hidden = true; cartOv.hidden = true;
+    var h = (location.hash || '').slice(1);
+    if (h === 'privacy') { var pd = document.getElementById('privacy'); if (pd) { pd.open = true; setTimeout(function () { pd.scrollIntoView(); }, 0); } }
+    if (h === 'checkout') {
+      renderCheckout();
+      homeEl.hidden = true;
+      catEl.hidden = true;
+      chkEl.hidden = false;
+      window.scrollTo(0, 0);
+      return;
+    }
+    lastOrder = null;
+    if (RACKS[h]) {
+      renderCat(h);
+      homeEl.hidden = true;
+      chkEl.hidden = true;
+      catEl.hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      var wasCat = !catEl.hidden || !chkEl.hidden;
+      catEl.hidden = true;
+      chkEl.hidden = true;
+      homeEl.hidden = false;
+      if (wasCat) {
+        var target = h ? document.getElementById(h) : null;
+        if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+      }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // tag sign-up
+  var form = document.getElementById('form');
+  var nameEl = document.getElementById('name');
+  var contactEl = document.getElementById('contact');
+  var applyBtn = document.getElementById('apply');
+  var msg = document.getElementById('msg');
+  var mini = document.getElementById('mini');
+  var db = null, userCap = null, busy = false;
+
+  function say(t, bad) { msg.textContent = t; msg.className = 'msg' + (bad ? ' bad' : ''); }
+  function showTag(id, name, quiet) {
+    document.getElementById('mk').textContent = 'Heritage tag, yours for life';
+    document.getElementById('num').textContent = 'HTG-' + id;
+    document.getElementById('who').textContent = name;
+    if (!quiet) { mini.classList.remove('pop'); void mini.offsetWidth; mini.classList.add('pop'); }
+  }
+  function setApply(id) {
+    var a = document.getElementById('applybtn');
+    if (a && id) { a.textContent = 'HTG-' + id; a.setAttribute('aria-label', 'Your tag HTG-' + id); }
+  }
+  function lockForm(text) {
+    nameEl.disabled = true; contactEl.disabled = true; applyBtn.disabled = true;
+    say(text, true);
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('heritageTag') || 'null');
+    if (saved && saved.id) {
+      showTag(saved.id, saved.name, true);
+      setApply(saved.id);
+      say('You already have your tag. Keep this number.', false);
+    }
+  } catch (e) {}
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var name = nameEl.value.trim();
+    var contact = contactEl.value.trim();
+    var digits = contact.replace(/[^0-9]/g, '');
+    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    var isPhone = /^[+0-9\s()\-]+$/.test(contact) && digits.length >= 7 && digits.length <= 15;
+    if (!/^[A-Za-z0-9_-]{3,20}$/.test(name)) { say('Tag name: 3 to 20 letters, numbers, _ or -, no spaces.', true); return; }
+    if (!isEmail && !isPhone) { say('Enter a valid email or phone number.', true); return; }
+    if (!db) { say('Sign-ups here are not open yet. Tap the WhatsApp logo to reach us.', true); return; }
+    var uid = null;
+    if (userCap) { try { uid = await userCap.id(); } catch (e3) { uid = null; } }
+    if (!uid) { say('Sign-ups here are not open yet. Tap the WhatsApp logo to reach us.', true); return; }
+    busy = true; applyBtn.disabled = true; say('Getting your tag...', false);
+    try {
+      var mine = await db.doc('contacts/' + uid).get();
+      if (mine.exists && mine.data() && mine.data().tag) {
+        var md = mine.data();
+        showTag(md.tag, md.name || name, false);
+        setApply(md.tag);
+        say('You already have a tag: HTG-' + md.tag + '. It is yours for life.', false);
+        nameEl.disabled = true; contactEl.disabled = true;
+        try { localStorage.setItem('heritageTag', JSON.stringify({ id: md.tag, name: md.name || name })); } catch (e4) {}
+        busy = false;
+        return;
+      }
+      var holder = 'h' + Math.random().toString(36).slice(2);
+      var id = null;
+      var key = name.toLowerCase();
+      var nref = db.doc('names/' + key);
+      var ng = await nref.acquire({ holder: holder, ttlMs: 8000 });
+      var nsnap = ng.acquired ? await nref.get() : null;
+      var nd = nsnap && nsnap.exists ? nsnap.data() : null;
+      if (!ng.acquired || (nd && nd.claimed)) {
+        say('That tag name is taken. Try another one.', true);
+        applyBtn.disabled = false; busy = false;
+        return;
+      }
+      for (var t = 0; t < 12 && !id; t++) {
+        var num = ('0000' + (1 + Math.floor(Math.random() * 9999))).slice(-4);
+        var ref = db.doc('tags/' + num);
+        var got = await ref.acquire({ holder: holder, ttlMs: 8000 });
+        if (!got.acquired) continue;
+        var snap = await ref.get();
+        var d = snap.exists ? snap.data() : null;
+        if (d && d.claimed) continue;
+        await ref.set({ claimed: true, at: Date.now() });
+        id = num;
+      }
+      if (!id) throw new Error('busy');
+      await nref.set({ claimed: true, tag: id, at: Date.now() });
+      await db.doc('contacts/' + uid).set({ tag: id, name: name, contact: contact, at: Date.now() });
+      showTag(id, name, false);
+      setApply(id);
+      say('Done. Your tag is HTG-' + id + '. Keep this number, it is yours for life.', false);
+      try { localStorage.setItem('heritageTag', JSON.stringify({ id: id, name: name })); } catch (e2) {}
+      nameEl.disabled = true; contactEl.disabled = true;
+    } catch (err) {
+      say('We could not save your tag. Please try again in a moment.', true);
+      applyBtn.disabled = false;
+    }
+    busy = false;
+  });
+
+  (async function () {
+    var cap = window.claude && window.claude.use;
+    if (!cap) { db = null; return; }
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+    try { userCap = await window.claude.use('user'); } catch (e) { userCap = null; }
+    var canWrite = null;
+    if (userCap) { try { canWrite = await userCap.can('data.write'); } catch (e) { canWrite = null; } }
+    var already = false;
+    try { already = !!JSON.parse(localStorage.getItem('heritageTag') || 'null'); } catch (e) {}
+    if (!already && (!db || canWrite === false)) lockForm('Sign-ups here are not open yet. Tap the WhatsApp logo to reach us.');
+
+    // owner-only sign-up list
+    var isOwner = false;
+    if (userCap) { try { isOwner = !!(await userCap.isOwner()); } catch (e) { isOwner = false; } }
+    if (db && isOwner) {
+      var box = document.getElementById('owner');
+      var list = document.getElementById('olist');
+      var count = document.getElementById('ocount');
+      var lines = [];
+      box.hidden = false;
+      db.collection('contacts').orderBy('at', 'desc').limit(500).onSnapshot(function (snap) {
+        list.textContent = '';
+        lines = [];
+        snap.docs.forEach(function (doc) {
+          var v = doc.data() || {};
+          var li = document.createElement('li');
+          var b = document.createElement('b'); b.textContent = 'HTG-' + String(v.tag || doc.id);
+          var n = document.createElement('span'); n.textContent = String(v.name || '');
+          var c = document.createElement('span'); c.textContent = String(v.contact || '');
+          li.appendChild(b); li.appendChild(n); li.appendChild(c);
+          list.appendChild(li);
+          lines.push('HTG-' + String(v.tag || doc.id) + ', ' + String(v.name || '') + ', ' + String(v.contact || ''));
+        });
+        count.textContent = snap.size + ' so far.';
+      }, function () { count.textContent = 'Could not load the list.'; });
+      var olist2 = document.getElementById('oorders');
+      var ocount2 = document.getElementById('oocount');
+      db.collection('orders').limit(500).onSnapshot(function (snap) {
+        var all = [];
+        snap.docs.forEach(function (doc) {
+          var v = doc.data() || {};
+          (Array.isArray(v.list) ? v.list : []).forEach(function (o) { all.push(o); });
+        });
+        all.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+        olist2.textContent = '';
+        all.forEach(function (o) {
+          var li = document.createElement('li');
+          var b = document.createElement('b'); b.textContent = String(o.no || '');
+          var n = document.createElement('span'); n.textContent = String(o.name || '') + ', ' + String(o.phone || o.contact || '') + (o.address ? ' | ' + [o.address, o.city, o.region].filter(Boolean).join(', ') : '') + (o.notes ? ' | Note: ' + String(o.notes) : '');
+          var it = document.createElement('span');
+          it.textContent = (Array.isArray(o.items) ? o.items : []).map(function (x) { return String(x.qty) + ' x ' + String(x.name); }).join(', ');
+          li.appendChild(b); li.appendChild(n); li.appendChild(it);
+          olist2.appendChild(li);
+        });
+        ocount2.textContent = all.length + ' so far.';
+      }, function () { ocount2.textContent = 'Could not load orders.'; });
+      document.getElementById('ocopy').addEventListener('click', function () {
+        var text = lines.join('\n');
+        try {
+          navigator.clipboard.writeText(text).then(function () { count.textContent = 'Copied.'; }, function () { count.textContent = 'Copy blocked here. Select the list instead.'; });
+        } catch (e) { count.textContent = 'Copy blocked here. Select the list instead.'; }
+      });
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
