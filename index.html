@@ -86,6 +86,16 @@ header.bar, main, #catalog, #checkoutpage, footer { position: relative; z-index:
 .faq details, details.policy { background: var(--paper); color: #101010; border: 3px solid #101010; border-radius: 14px; box-shadow: 4px 4px 0 #101010; padding: 14px 18px; }
 .faq summary, details.policy summary { font-weight: 800; font-size: 1.1rem; cursor: pointer; }
 .faq p, details.policy p { margin: 10px 0 0; }
+.icons { display: flex; gap: 20px; flex-wrap: wrap; }
+.ico { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #101010; box-shadow: 4px 4px 0 #101010; display: grid; place-items: center; transition: transform .15s, box-shadow .15s; }
+.ico:hover { transform: translate(-2px, -2px) scale(1.06); box-shadow: 6px 6px 0 #101010; }
+.ico svg { width: 34px; height: 34px; }
+.ico.ph { background: #101010; }
+.ico.ph svg { fill: none; stroke: #FCD116; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico.wa2 { background: #25D366; }
+.ico.wa2 svg { fill: #fff; }
+.ico.ig2 { background: #CE1126; }
+.faqsheet { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; background: var(--paper); color: #101010; border: 4px solid #101010; border-radius: 22px; box-shadow: 8px 8px 0 #101010; padding: 24px; display: grid; gap: 14px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (max-width: 760px) { .contactgrid { grid-template-columns: minmax(0, 1fr); } }
 .barr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -401,7 +411,7 @@ footer { padding-block: 72px 40px; }
     <h2>Our story.</h2>
     <p class="sub">HERITAGE is a Ghanaian thrift brand built on one idea: good clothes and good culture should never be thrown away. Every piece is pre-loved, picked by hand and one of one. We start with tops, from vintage tees to button-ups, plus Town Boy fits and customs made for you. Keeping the culture alive means giving clothes a second life.</p>
     <div class="pillars">
-      <div><b>Pre-loved</b><p>Every piece has been worn before and is ready for its next story.</p></div>
+      <div><b>Pre-loved</b><p>Clothes with a past, picked by hand and ready for a second life.</p></div>
       <div><b>One of one</b><p>When a piece is gone, it is gone. No restocks.</p></div>
       <div><b>Made for you</b><p>Customs: any design you want will be done for you.</p></div>
     </div>
@@ -445,8 +455,8 @@ footer { padding-block: 72px 40px; }
             <input id="name" type="text" maxlength="20" placeholder="e.g. kofi_thrifts">
           </div>
           <div>
-            <label for="contact">Email or phone number</label>
-            <input id="contact" type="text" maxlength="60" placeholder="you@email.com or +233 ...">
+            <label for="tagcontact">Email or phone number</label>
+            <input id="tagcontact" type="text" maxlength="60" placeholder="you@email.com or +233 ...">
           </div>
           <button class="btn" id="apply" type="submit">Apply for my tag</button>
           <p class="msg" id="msg" aria-live="polite"></p>
@@ -467,31 +477,16 @@ footer { padding-block: 72px 40px; }
   <section class="block wrap" id="faq">
     <h2>Questions.</h2>
     <p class="sub">Quick answers before the first drop.</p>
-    <div class="faq">
-      <details><summary>When does Heritage launch?</summary><p>Drop 001 is on 28 May 2027. Until then you can browse the racks, claim your tag and message us.</p></details>
-      <details><summary>What is a tag number?</summary><p>It is your own number, like HTG-0427, given when you apply for a tag. It is yours for life.</p></details>
-      <details><summary>Are the pieces new?</summary><p>No. Every thrift piece is pre-loved and one of one, so once it is sold it is gone.</p></details>
-      <details><summary>How do I order?</summary><p>Add pieces to your cart and go to checkout with your delivery details. We will contact you to confirm your order and delivery. You can also order on WhatsApp.</p></details>
-      <details><summary>Do you make custom designs?</summary><p>Yes. Any design you want will be done for you. Message us on WhatsApp with your idea.</p></details>
-      <details><summary>How do I reach you?</summary><p>WhatsApp on 055 185 3844, or Instagram at @qwajujx.</p></details>
-    </div>
+    <button class="btn" id="faqbtn" type="button">Open the FAQ</button>
   </section>
 
   <section class="block wrap" id="contact">
     <h2>Say hello.</h2>
-    <p class="sub">Questions, ideas for a custom piece, or just want to say hi? Send us a message.</p>
-    <div class="contactgrid">
-      <form class="panel" id="contactform" novalidate>
-        <div><label for="ct-name">Your name</label><input id="ct-name" type="text" maxlength="40" placeholder="e.g. Ama"></div>
-        <div><label for="ct-msg">Message</label><textarea id="ct-msg" maxlength="400" placeholder="What would you like to say?"></textarea></div>
-        <a class="btn wa" id="ct-send" target="_blank" rel="noopener" style="justify-self:start;text-align:center">Send on WhatsApp</a>
-        <p class="fine">This opens WhatsApp with your message ready to send.</p>
-      </form>
-      <div class="panel">
-        <h3>Find us</h3>
-        <p>WhatsApp: <b>055 185 3844</b></p>
-        <p>Instagram: <a href="https://instagram.com/qwajujx" target="_blank" rel="noopener"><b>@qwajujx</b></a></p>
-      </div>
+    <p class="sub">Questions, ideas for a custom piece, or just want to say hi? Reach us here.</p>
+    <div class="icons">
+      <a class="ico ph" href="tel:+233500307846" aria-label="Call Heritage on 050 030 7846"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <a class="ico wa2" href="https://wa.me/233500307846?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="WhatsApp Heritage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="ico ig2" href="https://instagram.com/qwakujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
     </div>
   </section>
 
@@ -524,7 +519,7 @@ footer { padding-block: 72px 40px; }
       <p><b>Why.</b> To give you your tag, send Heritage updates, and confirm and deliver your order.</p>
       <p><b>Who sees it.</b> Your details are kept for Heritage and are only visible to the owner of Heritage. We do not sell your details.</p>
       <p><b>Your cart.</b> Your cart is saved only on your own device.</p>
-      <p><b>Removing your details.</b> Message us on WhatsApp on 055 185 3844 and we will remove them.</p>
+      <p><b>Removing your details.</b> Message us on WhatsApp on 050 030 7846 and we will remove them.</p>
     </details>
   </section>
 </main>
@@ -535,13 +530,28 @@ footer { padding-block: 72px 40px; }
 <footer class="wrap">
   <div class="foot">
     <p class="big">Worn before.<br><em>Loved again.</em></p>
-    <small>Instagram: <a href="https://instagram.com/qwajujx" target="_blank" rel="noopener">@qwajujx</a></small>
+    <small>Instagram: <a href="https://instagram.com/qwakujx" target="_blank" rel="noopener">@qwakujx</a></small>
     <small><a href="#privacy" style="color:inherit">Privacy policy</a> &middot; <a href="#top" style="color:inherit">Back to top &uarr;</a></small>
     <small>&copy; Heritage Thrift. The first drop is coming soon.</small>
   </div>
 </footer>
 
-<a class="igfab" href="https://instagram.com/qwajujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram, qwajujx"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
+<a class="igfab" href="https://instagram.com/qwakujx" target="_blank" rel="noopener" aria-label="Heritage on Instagram, qwakujx"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" style="fill:#fff;stroke:none"/></svg></a>
+
+<div class="overlay" id="faqov" hidden>
+  <div class="faqsheet" role="dialog" aria-modal="true" aria-labelledby="faqtitle">
+    <button class="x" id="faqclose" type="button" aria-label="Close questions">&times;</button>
+    <h2 id="faqtitle" style="font-size:2rem;margin:0;padding-right:44px">Questions.</h2>
+    <div class="faq">
+      <details><summary>When does Heritage launch?</summary><p>Drop 001 is on 28 May 2027. Until then you can browse the racks, claim your tag and message us.</p></details>
+      <details><summary>What is a tag number?</summary><p>It is your own number, like HTG-0427, given when you apply for a tag. It is yours for life.</p></details>
+      <details><summary>Are the pieces new?</summary><p>No. Every thrift piece is pre-loved and one of one, so once it is sold it is gone.</p></details>
+      <details><summary>How do I order?</summary><p>Add pieces to your cart and go to checkout with your delivery details. We will contact you to confirm your order and delivery. You can also order on WhatsApp.</p></details>
+      <details><summary>Do you make custom designs?</summary><p>Yes. Any design you want will be done for you. Message us on WhatsApp with your idea.</p></details>
+      <details><summary>How do I reach you?</summary><p>Call or WhatsApp on 050 030 7846, or Instagram at @qwakujx.</p></details>
+    </div>
+  </div>
+</div>
 
 <div class="overlay" id="modal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
@@ -581,7 +591,7 @@ footer { padding-block: 72px 40px; }
   </aside>
 </div>
 
-<a class="wafab" href="https://wa.me/233551853844?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="Chat with Heritage on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wafab" href="https://wa.me/233500307846?text=Hi%20Heritage%21" target="_blank" rel="noopener" aria-label="Chat with Heritage on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
 (function () {
@@ -647,18 +657,17 @@ footer { padding-block: 72px 40px; }
     if (e.target.tagName === 'A') { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
   });
 
-  // contact form
-  var ctName = document.getElementById('ct-name');
-  var ctMsg = document.getElementById('ct-msg');
-  var ctSend = document.getElementById('ct-send');
-  function ctLink() {
-    var t = 'Hi Heritage! ' + (ctMsg.value.trim() || '') + (ctName.value.trim() ? '\n\n- ' + ctName.value.trim() : '');
-    ctSend.href = 'https://wa.me/233551853844?text=' + encodeURIComponent(t);
-  }
-  ctLink();
-  ctName.addEventListener('input', ctLink);
-  ctMsg.addEventListener('input', ctLink);
-  document.getElementById('contactform').addEventListener('submit', function (e) { e.preventDefault(); });
+  // FAQ pop-up
+  var faqOv = document.getElementById('faqov');
+  function openFaq(trigger) { openOverlay(faqOv, document.getElementById('faqclose'), trigger); }
+  document.getElementById('faqclose').addEventListener('click', function () { closeOverlay(faqOv); });
+  faqOv.addEventListener('click', function (e) { if (e.target === faqOv) closeOverlay(faqOv); });
+  document.getElementById('faqbtn').addEventListener('click', function () { openFaq(this); });
+  navEl.querySelector('a[href="#faq"]').addEventListener('click', function (e) {
+    e.preventDefault();
+    navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    openFaq(this);
+  });
 
   // palette
   var swatches = document.querySelectorAll('.sw');
@@ -681,7 +690,7 @@ footer { padding-block: 72px 40px; }
   };
   var homeEl = document.getElementById('top');
   var catEl = document.getElementById('catalog');
-  var WA = 'https://wa.me/233551853844?text=';
+  var WA = 'https://wa.me/233500307846?text=';
   var CUR = 'GH₵ ';
   var BASE = { 'vintage-tees': 80, 'button-ups': 120, 'town-boy': 100, 'customs': 0 };
   var KINDS = { 'vintage-tees': 'Vintage Tee', 'button-ups': 'Button-Up', 'town-boy': 'Town Boy Top', 'customs': 'Custom Design' };
@@ -1000,6 +1009,7 @@ footer { padding-block: 72px 40px; }
     if (e.key !== 'Escape') return;
     if (!modal.hidden) closeOverlay(modal);
     else if (!cartOv.hidden) closeOverlay(cartOv);
+    else { var fo = document.getElementById('faqov'); if (fo && !fo.hidden) closeOverlay(fo); }
   });
 
   // catalogue page
@@ -1087,7 +1097,7 @@ footer { padding-block: 72px 40px; }
   // tag sign-up
   var form = document.getElementById('form');
   var nameEl = document.getElementById('name');
-  var contactEl = document.getElementById('contact');
+  var contactEl = document.getElementById('tagcontact');
   var applyBtn = document.getElementById('apply');
   var msg = document.getElementById('msg');
   var mini = document.getElementById('mini');
